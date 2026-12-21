@@ -25,7 +25,12 @@ export default {
 		if (request.method !== "POST") {
 			return new Response("Method Not Allowed", { status: 405 });
 		}
-		const form = await request.formData();
+		let form;
+		try {
+			form = await request.formData();
+		} catch {
+			return Response.redirect(LANDING_URL + "?error=terms", 302);
+		}
 		if (form.get("terms_agreed") !== "yes") {
 			return Response.redirect(LANDING_URL + "?error=terms", 302);
 		}
