@@ -64,15 +64,14 @@
 							お申し込みには、利用規約への同意が必要です。
 						</p>
 						<form method="post" action="https://supporter-checkout.green-firefly-b167.workers.dev/">
+							<input type="hidden" name="terms_agreed" value="yes" />
 							<p>
-								<label>
-									<input type="checkbox" id="terms_agreed" name="terms_agreed" value="yes" />
-									<a href="https://shinonomekazan.com/pages/supporter-terms.html" target="_blank" rel="noopener">利用規約・特定商取引法に基づく表示</a>
-									に同意します
-								</label>
+								「決済ページへ進む」ボタンを押すことで、
+								<a href="https://shinonomekazan.com/pages/supporter-terms.html" target="_blank" rel="noopener">利用規約・特定商取引法に基づく表示</a>
+								に同意したものとみなします。
 							</p>
 							<p>
-								<button type="submit" id="submit-button" class="button is-primary" disabled>
+								<button type="submit" class="button is-primary">
 									決済ページへ進む
 								</button>
 							</p>
@@ -83,11 +82,6 @@
 		</main>
 		<script>
 			(function () {
-				var checkbox = document.getElementById("terms_agreed");
-				var button = document.getElementById("submit-button");
-				checkbox.addEventListener("change", function () {
-					button.disabled = !checkbox.checked;
-				});
 				if (new URLSearchParams(location.search).get("error") === "terms") {
 					document.getElementById("terms-error").style.display = "block";
 				}
