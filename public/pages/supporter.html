@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>東雲火山サポーター お申し込み</title>
+		<!-- Google Tag Manager -->
+		<script>
+			(function (w, d, s, l, i) {
+				w[l] = w[l] || [];
+				w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+				var f = d.getElementsByTagName(s)[0],
+					j = d.createElement(s),
+					dl = l != "dataLayer" ? "&l=" + l : "";
+				j.async = true;
+				j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+				f.parentNode.insertBefore(j, f);
+			})(window, document, "script", "dataLayer", "GTM-K3LHPD3");
+		</script>
+		<!-- End Google Tag Manager -->
+		<link rel="stylesheet" href="/css/main.css" />
+		<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
+		<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180" />
+		<link rel="icon" type="image/png" href="/images/android-touch-icon.png" sizes="192x192" />
+		<style>
+			section {
+				margin-top: 1rem;
+			}
+		</style>
+	</head>
+	<body class="has-navbar-fixed-top">
+		<header class="header">
+			<nav class="navbar is-light is-fixed-top">
+				<div class="navbar-brand">
+					<a class="navbar-item" href="https://shinonomekazan.com">
+						<img alt="株式会社東雲火山" src="/files/images/logo-wide-218x50.webp" />
+					</a>
+				</div>
+			</nav>
+			<section class="hero">
+				<div class="hero-body">
+					<h1 class="title is-1">東雲火山サポーター お申し込み</h1>
+				</div>
+			</section>
+		</header>
+		<main class="container">
+			<article>
+				<section>
+					<div class="content">
+						<p>
+							東雲火山サポーターは、月額550円（税込）で株式会社東雲火山を応援できるサブスクリプションサービスです。
+						</p>
+						<ul>
+							<li>毎月、東雲火山ファンポイントを500ポイント付与します（東雲火山Tシャツは6,000ポイント・送料込みで交換できます）</li>
+							<li>加入中は、サポーターチャンネル（Slack）に参加できます</li>
+							<li>時々、会社の近況、制作の裏話やファンコンテンツを、会員向けに共有することがあります</li>
+						</ul>
+						<p>いつでも自分の意思で解約できます。解約した月の翌月分から課金は停止します。</p>
+					</div>
+				</section>
+				<section>
+					<div class="content">
+						<p id="terms-error" style="display: none; color: #b02a2a">
+							お申し込みには、利用規約への同意が必要です。
+						</p>
+						<form method="post" action="https://supporter-checkout.green-firefly-b167.workers.dev/">
+							<p>
+								<label>
+									<input type="checkbox" id="terms_agreed" name="terms_agreed" value="yes" />
+									<a href="https://shinonomekazan.com/pages/supporter-terms.html" target="_blank" rel="noopener">利用規約・特定商取引法に基づく表示</a>
+									に同意します
+								</label>
+							</p>
+							<p>
+								<button type="submit" id="submit-button" class="button is-primary" disabled>
+									決済ページへ進む
+								</button>
+							</p>
+						</form>
+					</div>
+				</section>
+			</article>
+		</main>
+		<script>
+			(function () {
+				var checkbox = document.getElementById("terms_agreed");
+				var button = document.getElementById("submit-button");
+				checkbox.addEventListener("change", function () {
+					button.disabled = !checkbox.checked;
+				});
+				if (new URLSearchParams(location.search).get("error") === "terms") {
+					document.getElementById("terms-error").style.display = "block";
+				}
+			})();
+		</script>
+	</body>
+</html>
