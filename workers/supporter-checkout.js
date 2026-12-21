@@ -4,7 +4,8 @@
 // Worker 名: supporter-checkout
 // 必要なシークレット: STRIPE_API_KEY（Checkout Sessions / Customers / Subscriptions の
 // 書き込み権限のみを持つ Stripe 制限付きキー）
-// ルート: shinonomekazan.com/api/supporter-checkout
+// エンドポイント: https://supporter-checkout.green-firefly-b167.workers.dev/
+// （shinonomekazan.com のゾーンは Cloudflare 管理外のため、ルートではなく workers.dev を使用）
 //
 // 申し込みページ（public/pages/supporter.html）のフォームから POST を受け、
 // 利用規約への同意を確認したうえで Stripe Checkout Session を作成し、
