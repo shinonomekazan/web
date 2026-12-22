@@ -1,0 +1,8 @@
+# supporter-checkout Worker の設定。
+# 現行デプロイは Cloudflare ダッシュボードへの貼り付け。Git 連携（Workers Builds）や
+# wrangler CLI へ切り替える場合に使う。シークレット STRIPE_API_KEY はここに書かず、
+# ダッシュボードの「変数とシークレット」に Secret として設定する。
+name = "supporter-checkout"
+main = "supporter-checkout.js"
+compatibility_date = "2026-12-21"
+workers_dev = true
