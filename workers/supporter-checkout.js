@@ -13,7 +13,7 @@
 // メタデータ（terms_agreed / terms_version / agreed_at）に残す。
 
 const PRICE_ID = "price_1UoxSLIqWvGaPk4CIIXQ4SNK";
-const TERMS_VERSION = "2026-12-21";
+const TERMS_VERSION = "2026-12-23";
 const LANDING_URL = "https://shinonomekazan.com/pages/supporter.html";
 const SUCCESS_URL = "https://shinonomekazan.com/pages/supporter-thanks.html?session_id={CHECKOUT_SESSION_ID}";
 
