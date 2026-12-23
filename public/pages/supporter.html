@@ -2,8 +2,859 @@
 <html lang="ja">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>東雲火山サポーター お申し込み</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="color-scheme" content="light" />
+		<meta
+			name="description"
+			content="東雲火山サポーターは、月額550円（税込）で株式会社東雲火山を応援できるサブスクリプションサービスです。毎月500ポイントのファンポイント、サポーターチャンネル（Slack）参加、時々届く裏話。"
+		/>
+		<link rel="icon" href="data:," />
+		<title>東雲火山サポーター お申し込み｜株式会社東雲火山</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+			rel="stylesheet"
+		/>
+		<style>
+			:root {
+				--navy: #07263b;
+				--navy2: #0b3550;
+				--ink: #16324a;
+				--muted: #5a7186;
+				--paper: #fdfaf5;
+				--paper2: #f6efe3;
+				--line: #e7dcc9;
+				--coral: #e8704f;
+				--coral-d: #d5573a;
+				--gold: #c98f3d;
+				--gold-l: #e9c07a;
+				--radius: 20px;
+			}
+			* {
+				box-sizing: border-box;
+			}
+			html {
+				scroll-behavior: smooth;
+			}
+			body {
+				margin: 0;
+				font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+				color: var(--ink);
+				background: var(--paper);
+				line-height: 1.85;
+				font-size: 16.5px;
+				-webkit-font-smoothing: antialiased;
+				padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+			}
+			img {
+				max-width: 100%;
+				height: auto;
+				display: block;
+			}
+			a {
+				color: var(--coral-d);
+			}
+			h1,
+			h2,
+			h3 {
+				font-family: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
+				line-height: 1.45;
+				margin: 0;
+			}
+			.wrap {
+				width: min(1080px, 92%);
+				margin: 0 auto;
+			}
+			section {
+				padding: 88px 0;
+			}
+			section[id] {
+				scroll-margin-top: 80px;
+			}
+			.sec-label {
+				display: flex;
+				align-items: center;
+				gap: 14px;
+				color: var(--gold);
+				font-weight: 900;
+				letter-spacing: 0.28em;
+				font-size: 12.5px;
+				margin-bottom: 18px;
+			}
+			.sec-label::after {
+				content: "";
+				height: 1px;
+				flex: 1;
+				background: linear-gradient(90deg, var(--gold-l), transparent);
+			}
+			.sec-title {
+				font-size: clamp(27px, 4.6vw, 40px);
+				font-weight: 800;
+				color: var(--navy);
+			}
+			.sec-lead {
+				margin: 18px 0 0;
+				color: var(--muted);
+				max-width: 44em;
+			}
+
+			/* header */
+			header.site {
+				position: fixed;
+				inset: 0 0 auto 0;
+				z-index: 50;
+				transition: background 0.3s, box-shadow 0.3s;
+			}
+			header.site .bar {
+				display: flex;
+				align-items: center;
+				gap: 20px;
+				padding: 12px 0;
+			}
+			header.site .logo img {
+				height: 40px;
+				width: auto;
+			}
+			header.site nav {
+				margin-left: auto;
+				display: flex;
+				align-items: center;
+				gap: 26px;
+			}
+			header.site nav a {
+				color: #fff;
+				text-decoration: none;
+				font-weight: 700;
+				font-size: 14.5px;
+				padding: 8px 2px;
+				text-shadow: 0 1px 8px rgba(4, 25, 40, 0.55);
+			}
+			header.site nav a:hover {
+				color: var(--gold-l);
+			}
+			header.site.scrolled {
+				background: rgba(7, 38, 59, 0.94);
+				box-shadow: 0 6px 24px rgba(7, 38, 59, 0.28);
+				backdrop-filter: blur(8px);
+			}
+			.btn {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 10px;
+				border: 0;
+				cursor: pointer;
+				text-decoration: none;
+				font-family: inherit;
+				font-weight: 900;
+				border-radius: 999px;
+				transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+				min-height: 48px;
+			}
+			.btn-cta {
+				background: linear-gradient(135deg, #f0835c, var(--coral-d));
+				color: #fff;
+				box-shadow: 0 10px 26px rgba(213, 87, 58, 0.38);
+				padding: 14px 34px;
+				font-size: 16.5px;
+			}
+			.btn-cta:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 14px 32px rgba(213, 87, 58, 0.45);
+			}
+			header.site nav a.btn-head {
+				padding: 13px 32px;
+				font-size: 14.5px;
+				line-height: 1;
+				min-height: 46px;
+			}
+			.btn-ghost {
+				background: rgba(255, 255, 255, 0.1);
+				color: #fff;
+				border: 1.5px solid rgba(255, 255, 255, 0.65);
+				padding: 13px 30px;
+				font-size: 15.5px;
+			}
+			.btn-ghost:hover {
+				background: rgba(255, 255, 255, 0.22);
+			}
+			@media (max-width: 760px) {
+				header.site nav a.navlink {
+					display: none;
+				}
+				header.site .logo img {
+					height: 34px;
+				}
+			}
+
+			/* hero */
+			.hero {
+				position: relative;
+				color: #fff;
+				overflow: hidden;
+				background: var(--navy);
+			}
+			.hero .bg {
+				position: absolute;
+				inset: 0;
+			}
+			.hero .bg img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: 68% 50%;
+			}
+			.hero .bg::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+						90deg,
+						rgba(5, 28, 45, 0.82) 0%,
+						rgba(5, 28, 45, 0.55) 42%,
+						rgba(5, 28, 45, 0.05) 72%
+					),
+					linear-gradient(0deg, rgba(5, 28, 45, 0.55), transparent 34%);
+			}
+			.hero .inner {
+				position: relative;
+				padding: 158px 0 104px;
+				max-width: 640px;
+			}
+			.hero .eyebrow {
+				display: inline-flex;
+				align-items: center;
+				gap: 10px;
+				background: rgba(255, 255, 255, 0.13);
+				border: 1px solid rgba(255, 255, 255, 0.4);
+				border-radius: 999px;
+				padding: 6px 16px;
+				font-size: 13.5px;
+				font-weight: 700;
+				letter-spacing: 0.06em;
+				backdrop-filter: blur(4px);
+			}
+			.hero h1 {
+				font-size: clamp(40px, 7.4vw, 68px);
+				font-weight: 800;
+				margin: 26px 0 0;
+				text-shadow: 0 3px 26px rgba(4, 25, 40, 0.6);
+				letter-spacing: 0.02em;
+			}
+			.hero .sub {
+				font-size: clamp(16.5px, 2.6vw, 20px);
+				font-weight: 700;
+				margin: 20px 0 0;
+				text-shadow: 0 2px 14px rgba(4, 25, 40, 0.65);
+			}
+			.hero .price {
+				display: flex;
+				align-items: baseline;
+				gap: 10px;
+				margin: 30px 0 0;
+			}
+			.hero .price .num {
+				font-family: "Shippori Mincho B1", serif;
+				font-size: clamp(44px, 7vw, 62px);
+				font-weight: 800;
+				color: var(--gold-l);
+				line-height: 1;
+				text-shadow: 0 3px 20px rgba(4, 25, 40, 0.6);
+			}
+			.hero .price .unit {
+				font-weight: 900;
+				font-size: 17px;
+			}
+			.hero .price .note {
+				font-size: 13.5px;
+				opacity: 0.92;
+			}
+			.hero .actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 14px;
+				margin: 34px 0 0;
+			}
+			.hero .join-note {
+				margin: 18px 0 0;
+				font-size: 13.5px;
+				font-weight: 700;
+				color: #d7e6f2;
+				text-shadow: 0 1px 10px rgba(4, 25, 40, 0.65);
+			}
+			.hero .join-note a {
+				color: #fff;
+			}
+			.hero .assure {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px 22px;
+				margin: 26px 0 0;
+				font-size: 14px;
+				font-weight: 700;
+			}
+			.hero .assure span {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+			}
+			.hero .assure svg {
+				flex: none;
+			}
+			@media (max-width: 760px) {
+				.hero .inner {
+					padding: 122px 0 76px;
+				}
+				.hero .bg img {
+					object-position: 76% 50%;
+				}
+				.hero .bg::after {
+					background: linear-gradient(
+						0deg,
+						rgba(5, 28, 45, 0.78) 0%,
+						rgba(5, 28, 45, 0.38) 55%,
+						rgba(5, 28, 45, 0.18) 100%
+					);
+				}
+			}
+
+			/* message */
+			.message {
+				background: var(--paper);
+			}
+			.message .big {
+				font-size: clamp(25px, 4.4vw, 38px);
+				font-weight: 800;
+				color: var(--navy);
+				max-width: 20em;
+			}
+			.message .big em {
+				font-style: normal;
+				color: var(--coral-d);
+			}
+			.message p {
+				max-width: 46em;
+				color: var(--ink);
+			}
+			.stats {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 18px;
+				margin-top: 48px;
+			}
+			.stat {
+				background: #fff;
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				padding: 26px 24px;
+				text-align: center;
+			}
+			.stat .v {
+				font-family: "Shippori Mincho B1", serif;
+				font-size: clamp(28px, 4.6vw, 40px);
+				font-weight: 800;
+				color: var(--navy);
+				line-height: 1.2;
+			}
+			.stat .v small {
+				font-size: 0.52em;
+				color: var(--gold);
+				font-weight: 800;
+			}
+			.stat .k {
+				margin-top: 6px;
+				font-size: 13.5px;
+				color: var(--muted);
+				font-weight: 700;
+				line-height: 1.6;
+			}
+			@media (max-width: 700px) {
+				.stats {
+					grid-template-columns: 1fr 1fr 1fr;
+					gap: 10px;
+				}
+				.stat {
+					padding: 18px 8px;
+				}
+				.stat .k {
+					font-size: 11.5px;
+				}
+			}
+
+			/* benefits */
+			.benefits {
+				background: linear-gradient(180deg, var(--paper2), var(--paper));
+				border-block: 1px solid var(--line);
+			}
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 22px;
+				margin-top: 48px;
+			}
+			.card {
+				background: #fff;
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				overflow: hidden;
+				display: flex;
+				flex-direction: column;
+			}
+			.card .thumb {
+				aspect-ratio: 16/8.2;
+				overflow: hidden;
+				background: var(--navy);
+			}
+			.card .thumb img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+			}
+			.card .body {
+				padding: 24px 24px 28px;
+			}
+			.card .tag {
+				font-family: "Shippori Mincho B1", serif;
+				font-weight: 800;
+				color: var(--gold);
+				font-size: 23px;
+				line-height: 1.3;
+			}
+			.card h3 {
+				font-size: 19px;
+				font-weight: 800;
+				color: var(--navy);
+				margin: 6px 0 10px;
+				font-family: "Zen Kaku Gothic New", sans-serif;
+			}
+			.card p {
+				margin: 0;
+				color: var(--muted);
+				font-size: 15px;
+				line-height: 1.8;
+			}
+			@media (max-width: 860px) {
+				.cards {
+					grid-template-columns: 1fr;
+				}
+				.card .thumb {
+					aspect-ratio: 16/7;
+				}
+			}
+
+			/* points */
+			.points {
+				background: var(--navy);
+				color: #eaf2f8;
+			}
+			.points .sec-title {
+				color: #fff;
+			}
+			.points .sec-lead {
+				color: #b9cfdf;
+			}
+			.points-grid {
+				display: grid;
+				grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+				gap: 52px;
+				margin-top: 52px;
+				align-items: start;
+			}
+			.points figure {
+				margin: 0;
+				max-width: 400px;
+				justify-self: center;
+				width: 100%;
+			}
+			.points figure img {
+				border-radius: var(--radius);
+				width: 100%;
+				height: auto;
+				aspect-ratio: 840/830;
+				object-fit: cover;
+			}
+			.points figcaption {
+				margin-top: 14px;
+				font-size: 13.5px;
+				color: #9db8cc;
+				line-height: 1.7;
+			}
+			.pt-row {
+				display: flex;
+				align-items: baseline;
+				gap: 18px;
+				padding: 22px 0;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+			}
+			.pt-row:first-child {
+				padding-top: 2px;
+			}
+			.pt-row .num {
+				font-family: "Shippori Mincho B1", serif;
+				font-size: clamp(38px, 6vw, 54px);
+				font-weight: 800;
+				color: var(--gold-l);
+				line-height: 1;
+				white-space: nowrap;
+			}
+			.pt-row .num small {
+				font-size: 0.45em;
+				margin-left: 2px;
+			}
+			.pt-row p {
+				margin: 0;
+				font-size: 15.5px;
+				line-height: 1.75;
+			}
+			.points .notes {
+				margin-top: 24px;
+				font-size: 14.5px;
+				color: #c6d9e8;
+				line-height: 1.9;
+			}
+			.points .notes strong {
+				color: #fff;
+			}
+			.sim {
+				margin-top: 34px;
+				background: rgba(255, 255, 255, 0.06);
+				border: 1px solid rgba(255, 255, 255, 0.18);
+				border-radius: var(--radius);
+				padding: 26px 26px 22px;
+			}
+			.sim h3 {
+				font-family: "Zen Kaku Gothic New", sans-serif;
+				font-size: 16.5px;
+				font-weight: 900;
+				color: #fff;
+				margin: 0 0 4px;
+			}
+			.sim .sim-out {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: baseline;
+				gap: 8px 16px;
+				margin: 10px 0 6px;
+			}
+			.sim .sim-out .months {
+				font-weight: 900;
+				font-size: 17px;
+			}
+			.sim .sim-out .pts {
+				font-family: "Shippori Mincho B1", serif;
+				font-size: 36px;
+				font-weight: 800;
+				color: var(--gold-l);
+				line-height: 1;
+			}
+			.sim .sim-msg {
+				font-size: 14.5px;
+				color: #c6d9e8;
+				min-height: 1.8em;
+				margin: 2px 0 14px;
+			}
+			.sim .bar {
+				height: 12px;
+				border-radius: 999px;
+				background: rgba(255, 255, 255, 0.16);
+				overflow: hidden;
+			}
+			.sim .bar i {
+				display: block;
+				height: 100%;
+				width: 0;
+				border-radius: 999px;
+				background: linear-gradient(90deg, var(--gold), var(--gold-l), #f0835c);
+				transition: width 0.35s ease;
+			}
+			.sim input[type="range"] {
+				width: 100%;
+				margin: 18px 0 2px;
+				accent-color: var(--coral);
+				height: 36px;
+				cursor: pointer;
+			}
+			.sim .scale {
+				display: flex;
+				justify-content: space-between;
+				font-size: 12px;
+				color: #9db8cc;
+				font-weight: 700;
+			}
+			@media (max-width: 860px) {
+				.points-grid {
+					grid-template-columns: 1fr;
+					gap: 36px;
+				}
+			}
+
+			/* steps */
+			.steps-grid {
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 22px;
+				margin-top: 48px;
+			}
+			.step {
+				position: relative;
+				background: #fff;
+				border: 1px solid var(--line);
+				border-radius: var(--radius);
+				padding: 30px 26px 28px;
+			}
+			.step .no {
+				font-family: "Shippori Mincho B1", serif;
+				font-size: 15px;
+				font-weight: 800;
+				letter-spacing: 0.22em;
+				color: var(--gold);
+			}
+			.step h3 {
+				font-family: "Zen Kaku Gothic New", sans-serif;
+				font-size: 18.5px;
+				font-weight: 900;
+				color: var(--navy);
+				margin: 10px 0 10px;
+			}
+			.step p {
+				margin: 0;
+				color: var(--muted);
+				font-size: 15px;
+				line-height: 1.8;
+			}
+			@media (max-width: 860px) {
+				.steps-grid {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			/* faq */
+			.faq {
+				background: linear-gradient(180deg, var(--paper), var(--paper2));
+				border-top: 1px solid var(--line);
+			}
+			.faq-list {
+				margin-top: 44px;
+				border-top: 1px solid var(--line);
+			}
+			.faq details {
+				border-bottom: 1px solid var(--line);
+			}
+			.faq summary {
+				list-style: none;
+				cursor: pointer;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 22px 6px;
+				font-weight: 900;
+				color: var(--navy);
+				font-size: 16.5px;
+				min-height: 56px;
+			}
+			.faq summary::-webkit-details-marker {
+				display: none;
+			}
+			.faq summary .q {
+				font-family: "Shippori Mincho B1", serif;
+				color: var(--gold);
+				font-size: 20px;
+				font-weight: 800;
+				flex: none;
+			}
+			.faq summary .chev {
+				margin-left: auto;
+				flex: none;
+				transition: transform 0.25s;
+				color: var(--muted);
+			}
+			.faq details[open] summary .chev {
+				transform: rotate(180deg);
+			}
+			.faq .a {
+				padding: 0 6px 26px 42px;
+				color: var(--muted);
+				max-width: 48em;
+			}
+			.faq .a p {
+				margin: 0;
+			}
+
+			/* final cta */
+			.final {
+				position: relative;
+				color: #fff;
+				overflow: hidden;
+				background: var(--navy);
+				text-align: center;
+			}
+			.final .bg {
+				position: absolute;
+				inset: 0;
+			}
+			.final .bg img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: 50% 62%;
+			}
+			.final .bg::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(
+					180deg,
+					rgba(5, 28, 45, 0.86),
+					rgba(5, 28, 45, 0.68) 55%,
+					rgba(5, 28, 45, 0.9)
+				);
+			}
+			.final .inner {
+				position: relative;
+				padding: 96px 0;
+			}
+			.final .logo-link {
+				display: inline-block;
+				padding: 8px;
+			}
+			.final .logo-link img {
+				height: 56px;
+				width: auto;
+				margin: 0 auto;
+			}
+			.final h2 {
+				font-size: clamp(27px, 5vw, 44px);
+				font-weight: 800;
+				margin: 30px 0 0;
+				text-shadow: 0 3px 24px rgba(4, 25, 40, 0.7);
+			}
+			.final .price-line {
+				margin: 22px 0 0;
+				font-weight: 700;
+				font-size: 16.5px;
+			}
+			.final .price-line strong {
+				color: var(--gold-l);
+				font-size: 21px;
+			}
+			.final form {
+				margin: 36px 0 0;
+			}
+			.final .btn-cta {
+				padding: 18px 52px;
+				font-size: 18px;
+			}
+			.consent {
+				margin: 26px auto 0;
+				max-width: 40em;
+				font-size: 14px;
+				color: #e3eef7;
+				line-height: 1.85;
+			}
+			.consent a {
+				color: #fff;
+				font-weight: 700;
+			}
+			.terms-error {
+				display: none;
+				margin: 0 auto 18px;
+				max-width: 34em;
+				background: rgba(213, 87, 58, 0.18);
+				border: 1px solid #f0835c;
+				color: #ffd9cc;
+				border-radius: 12px;
+				padding: 12px 18px;
+				font-weight: 700;
+				font-size: 14.5px;
+			}
+
+			/* footer */
+			footer.site {
+				background: #051c2d;
+				color: #9db8cc;
+				padding: 56px 0 40px;
+				font-size: 14px;
+			}
+			footer.site .cols {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 36px 64px;
+				align-items: flex-start;
+			}
+			footer.site .logo img {
+				height: 48px;
+				width: auto;
+			}
+			footer.site nav {
+				display: flex;
+				flex-direction: column;
+				gap: 4px;
+			}
+			footer.site nav a {
+				color: #d7e6f2;
+				text-decoration: none;
+				font-weight: 700;
+				padding: 6px 0;
+				min-height: 36px;
+				display: inline-flex;
+				align-items: center;
+			}
+			footer.site nav a:hover {
+				color: var(--gold-l);
+			}
+			footer.site .company {
+				line-height: 2;
+			}
+			footer.site .company strong {
+				color: #fff;
+			}
+			footer.site .copy {
+				margin-top: 44px;
+				padding-top: 22px;
+				border-top: 1px solid rgba(255, 255, 255, 0.12);
+				font-size: 12.5px;
+				color: #6f8ca3;
+			}
+
+			/* sticky mobile cta */
+			.sticky-cta {
+				display: none;
+			}
+			@media (max-width: 760px) {
+				section {
+					padding: 64px 0;
+				}
+				.sticky-cta {
+					display: block;
+					position: fixed;
+					left: 0;
+					right: 0;
+					bottom: 0;
+					z-index: 60;
+					background: rgba(7, 38, 59, 0.96);
+					backdrop-filter: blur(8px);
+					padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+				}
+				.sticky-cta .btn {
+					width: 100%;
+					padding: 14px;
+					font-size: 16px;
+				}
+				body {
+					padding-bottom: calc(84px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				html {
+					scroll-behavior: auto;
+				}
+				.btn,
+				.sim .bar i {
+					transition: none;
+				}
+			}
+		</style>
 		<!-- Google Tag Manager -->
 		<script>
 			(function (w, d, s, l, i) {
@@ -18,73 +869,629 @@
 			})(window, document, "script", "dataLayer", "GTM-K3LHPD3");
 		</script>
 		<!-- End Google Tag Manager -->
-		<link rel="stylesheet" href="/css/main.css" />
 		<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
 		<link rel="apple-touch-icon" href="/images/apple-touch-icon.png" sizes="180x180" />
 		<link rel="icon" type="image/png" href="/images/android-touch-icon.png" sizes="192x192" />
-		<style>
-			section {
-				margin-top: 1rem;
-			}
-		</style>
 	</head>
-	<body class="has-navbar-fixed-top">
-		<header class="header">
-			<nav class="navbar is-light is-fixed-top">
-				<div class="navbar-brand">
-					<a class="navbar-item" href="https://shinonomekazan.com">
-						<img alt="株式会社東雲火山" src="/files/images/logo-wide-218x50.webp" />
-					</a>
+	<body>
+		<header class="site" id="siteHeader">
+			<div class="wrap bar">
+				<a class="logo" href="https://shinonomekazan.com/" aria-label="株式会社東雲火山 トップページへ">
+					<img
+						src="/files/images/supporter/logo.png"
+						alt="東雲火山 shinonomekazan"
+						width="1372"
+						height="412"
+					/>
+				</a>
+				<nav aria-label="ページ内メニュー">
+					<a class="navlink" href="#benefits">特典</a>
+					<a class="navlink" href="#points">ファンポイント</a>
+					<a class="navlink" href="#steps">お申し込みの流れ</a>
+					<a class="navlink" href="#faq">よくある質問</a>
+					<a class="btn btn-cta btn-head" href="#join">お申込み</a>
+				</nav>
+			</div>
+		</header>
+
+		<!-- HERO -->
+		<div class="hero">
+			<div class="bg" aria-hidden="true">
+				<img src="/files/images/supporter/hero.webp" alt="" width="2048" height="1152" fetchpriority="high" />
+			</div>
+			<div class="wrap">
+				<div class="inner">
+					<span class="eyebrow">株式会社東雲火山を応援するサブスクリプション</span>
+					<h1>東雲火山<br />サポーター</h1>
+					<p class="sub">月550円で株式会社東雲火山を応援できる<br />サブスクリプションサービスです。</p>
+					<div class="price">
+						<span class="unit">月額</span>
+						<span class="num">550<span style="font-size: 0.5em">円</span></span>
+						<span class="note">（税込）<br />いつでも解約できます</span>
+					</div>
+					<div class="actions">
+						<a class="btn btn-cta" href="#join"
+							>ページ下部のお申し込み欄へ
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M12 5v14m-6-6 6 6 6-6"
+									stroke="currentColor"
+									stroke-width="2.4"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</a>
+						<a class="btn btn-ghost" href="#benefits">特典を見る</a>
+					</div>
+					<p class="join-note">
+						決済ページへ進むボタンは、ページ下部のお申し込み欄にのみあります。<a
+							href="https://shinonomekazan.com/pages/supporter-terms.html"
+							target="_blank"
+							rel="noopener"
+							>利用規約・特定商取引法に基づく表示</a
+						>をご確認のうえ、お申し込みください。
+					</p>
+					<div class="assure">
+						<span
+							><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="m5 13 4 4L19 7"
+									stroke="#e9c07a"
+									stroke-width="2.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/></svg
+							>毎月500ポイント付与</span
+						>
+						<span
+							><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="m5 13 4 4L19 7"
+									stroke="#e9c07a"
+									stroke-width="2.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/></svg
+							>サポーターチャンネル参加</span
+						>
+						<span
+							><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="m5 13 4 4L19 7"
+									stroke="#e9c07a"
+									stroke-width="2.6"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/></svg
+							>いつでも自分の意思で解約OK</span
+						>
+					</div>
 				</div>
-			</nav>
-			<section class="hero">
-				<div class="hero-body">
-					<h1 class="title is-1">東雲火山サポーター お申し込み</h1>
+			</div>
+		</div>
+
+		<main>
+			<!-- MESSAGE -->
+			<section class="message">
+				<div class="wrap reveal">
+					<p class="sec-label">MESSAGE</p>
+					<h2 class="big">あなたの応援が、<br /><em>東雲火山の力</em>になります</h2>
+					<p style="margin-top: 24px">
+						一つ一つは小さな断片でも、持ち寄れば大きな力になりえます。株式会社東雲火山の企業理念「断片の価値の追求」に共感してくださる方、是非応援をお願いします。
+					</p>
+					<div class="stats" role="list">
+						<div class="stat" role="listitem">
+							<div class="v">550<small>円</small></div>
+							<div class="k">月額（税込）<br />追加料金なし</div>
+						</div>
+						<div class="stat" role="listitem">
+							<div class="v">500<small> pt</small></div>
+							<div class="k">毎月たまる<br />ファンポイント</div>
+						</div>
+						<div class="stat" role="listitem">
+							<div class="v">12<small>カ月</small></div>
+							<div class="k">続けるとTシャツと<br />交換できます</div>
+						</div>
+					</div>
 				</div>
 			</section>
-		</header>
-		<main class="container">
-			<article>
-				<section>
-					<div class="content">
-						<p>
-							東雲火山サポーターは、月額550円（税込）で株式会社東雲火山を応援できるサブスクリプションサービスです。
-						</p>
-						<ul>
-							<li>毎月、東雲火山ファンポイントを500ポイント付与します（東雲火山Tシャツは6,000ポイント・送料込みで交換できます）</li>
-							<li>加入中は、サポーターチャンネル（Slack）に参加できます</li>
-							<li>時々、会社の近況、制作の裏話やファンコンテンツを、会員向けに共有することがあります</li>
-						</ul>
-						<p>いつでも自分の意思で解約できます。解約した月の翌月分から課金は停止します。</p>
+
+			<!-- BENEFITS -->
+			<section class="benefits" id="benefits">
+				<div class="wrap">
+					<div class="reveal">
+						<p class="sec-label">BENEFITS</p>
+						<h2 class="sec-title">加入によって得られる<br />メリットもあります</h2>
 					</div>
-				</section>
-				<section>
-					<div class="content">
-						<p id="terms-error" style="display: none; color: #b02a2a">
-							お申し込みには、利用規約への同意が必要です。
-						</p>
-						<form method="post" action="https://supporter-checkout.green-firefly-b167.workers.dev/">
-							<input type="hidden" name="terms_agreed" value="yes" />
-							<p>
-								「決済ページへ進む」ボタンを押すことで、
-								<a href="https://shinonomekazan.com/pages/supporter-terms.html" target="_blank" rel="noopener">利用規約・特定商取引法に基づく表示</a>
-								に同意したものとみなします。
-							</p>
-							<p>
-								<button type="submit" class="button is-primary">
-									決済ページへ進む
-								</button>
-							</p>
-						</form>
+					<div class="cards">
+						<article class="card reveal">
+							<div class="thumb">
+								<img
+									src="/files/images/supporter/benefit-points.jpg"
+									alt="積み上がっていく金色のコインのイラスト"
+									width="1200"
+									height="328"
+									loading="lazy"
+								/>
+							</div>
+							<div class="body">
+								<div class="tag">500ポイント</div>
+								<h3>毎月ポイントがたまる</h3>
+								<p>
+									毎月500ポイントのファンポイントがたまります。ためたポイントは、オリジナルグッズと交換できます。
+								</p>
+							</div>
+						</article>
+						<article class="card reveal">
+							<div class="thumb">
+								<img
+									src="/files/images/supporter/benefit-slack.jpg"
+									alt="チャットで交流する様子のイラスト"
+									width="1040"
+									height="960"
+									loading="lazy"
+								/>
+							</div>
+							<div class="body">
+								<div class="tag">Slack参加</div>
+								<h3>サポーターチャンネルに参加</h3>
+								<p>
+									加入中は、サポーターだけのチャンネル（Slack）に参加できます。東雲火山や仲間とつながる場所です。参加に追加料金はかかりません。
+								</p>
+							</div>
+						</article>
+						<article class="card reveal">
+							<div class="thumb">
+								<img
+									src="/files/images/supporter/benefit-letter.jpg"
+									alt="手紙やお知らせが届くイラスト"
+									width="1200"
+									height="328"
+									loading="lazy"
+								/>
+							</div>
+							<div class="body">
+								<div class="tag">時々</div>
+								<h3>裏話が届くことも</h3>
+								<p>
+									時々、会社の近況、制作の裏話やファンコンテンツを、会員向けに共有することがあります。
+								</p>
+							</div>
+						</article>
 					</div>
-				</section>
-			</article>
+					<p
+						class="reveal"
+						style="margin: 34px 0 0; color: var(--muted); font-size: 14.5px; text-align: right"
+					>
+						いつでも自分の意思で解約できます。解約した月の翌月分から課金は停止します。
+					</p>
+				</div>
+			</section>
+
+			<!-- POINTS -->
+			<section class="points" id="points">
+				<div class="wrap">
+					<div class="reveal">
+						<p class="sec-label">FAN POINTS</p>
+						<h2 class="sec-title">続けるほどたまる、ファンポイント</h2>
+					</div>
+					<div class="points-grid">
+						<figure class="reveal">
+							<img
+								src="/files/images/supporter/tshirt.jpg"
+								alt="東雲火山Tシャツを着用した写真。胸元に火山のマークと「東雲火山」の文字がプリントされている"
+								width="840"
+								height="830"
+								loading="lazy"
+							/>
+							<figcaption>写真は、実際に制作した東雲火山Tシャツを着用した実物です。</figcaption>
+						</figure>
+						<div class="reveal">
+							<div class="pt-row">
+								<div class="num">500<small>pt</small></div>
+								<p>毎月のサポーター特典として付与される、東雲火山ファンポイント</p>
+							</div>
+							<div class="pt-row">
+								<div class="num">6,000<small>pt</small></div>
+								<p>
+									東雲火山Tシャツとの交換ライン（送料込み）。<strong style="color: #fff"
+										>12カ月続けると届きます</strong
+									>
+								</p>
+							</div>
+							<p class="notes">
+								ポイントの有効期限は6カ月ですが、<strong>加入を続けている間は期限が延長される</strong>ので、コツコツため続けられます。
+							</p>
+							<p class="notes">
+								ポイントは譲渡・換金できません。交換メニューは変更されることがあります。退会後は6カ月で失効し、再加入しても復活しません。
+							</p>
+
+							<div class="sim">
+								<h3>ポイントがたまる様子</h3>
+								<div class="sim-out">
+									<span class="months" id="simMonths">12カ月続けると</span>
+									<span class="pts" id="simPts">6,000 pt</span>
+								</div>
+								<p class="sim-msg" id="simMsg">東雲火山Tシャツ（送料込み）と交換できます。</p>
+								<div class="bar" aria-hidden="true"><i id="simBar"></i></div>
+								<label
+									for="simRange"
+									style="
+										display: block;
+										margin-top: 14px;
+										font-size: 13.5px;
+										font-weight: 700;
+										color: #c6d9e8;
+									"
+									>続ける期間を動かしてみてください</label
+								>
+								<input type="range" id="simRange" min="1" max="24" step="1" value="12" />
+								<div class="scale">
+									<span>1カ月</span><span>12カ月＝Tシャツ交換ライン</span><span>24カ月</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- STEPS -->
+			<section id="steps">
+				<div class="wrap">
+					<div class="reveal">
+						<p class="sec-label">HOW TO JOIN</p>
+						<h2 class="sec-title">お申し込みの流れ</h2>
+						<p class="sec-lead">
+							お申し込みはこのページから完結します。決済はStripeの決済ページで行われます。
+						</p>
+					</div>
+					<div class="steps-grid">
+						<div class="step reveal">
+							<div class="no">STEP 1</div>
+							<h3>「決済ページへ進む」を押す</h3>
+							<p>
+								ページ下部のボタンから、Stripeの決済ページへ進みます。ボタンを押すことで、利用規約・特定商取引法に基づく表示に同意したものとみなします。
+							</p>
+						</div>
+						<div class="step reveal">
+							<div class="no">STEP 2</div>
+							<h3>氏名・メール・カードを登録</h3>
+							<p>
+								決済ページでお名前とメールアドレス、クレジットカード等の決済手段を登録します。利用料金は月額550円（税込）で、毎月自動で課金されます。
+							</p>
+						</div>
+						<div class="step reveal">
+							<div class="no">STEP 3</div>
+							<h3>ポイント付与とチャンネル招待</h3>
+							<p>
+								決済完了後、ファンポイント500ポイントの付与と、サポーターチャンネル（Slack）への招待を順次実施します。
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- FAQ -->
+			<section class="faq" id="faq">
+				<div class="wrap">
+					<div class="reveal">
+						<p class="sec-label">FAQ</p>
+						<h2 class="sec-title">よくある質問</h2>
+					</div>
+					<div class="faq-list reveal">
+						<details>
+							<summary>
+								<span class="q">Q</span>解約はいつでもできますか？<svg
+									class="chev"
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										d="m6 9 6 6 6-6"
+										stroke="currentColor"
+										stroke-width="2.4"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</summary>
+							<div class="a">
+								<p>
+									はい、いつでも自分の意思で解約できます。解約手続きが完了した月の翌月分から課金は停止します。既に支払われた料金の返金は行いません。
+								</p>
+							</div>
+						</details>
+						<details>
+							<summary>
+								<span class="q">Q</span>ポイントの有効期限はありますか？<svg
+									class="chev"
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										d="m6 9 6 6 6-6"
+										stroke="currentColor"
+										stroke-width="2.4"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</summary>
+							<div class="a">
+								<p>
+									有効期限は付与から6カ月ですが、加入を続けている間は自動的に延長されるので、コツコツため続けられます。退会後は延長が停止し、退会から最長6カ月で失効します。再加入しても、失効したポイントは復活しません。
+								</p>
+							</div>
+						</details>
+						<details>
+							<summary>
+								<span class="q">Q</span>ポイントは譲渡したり、現金に換えたりできますか？<svg
+									class="chev"
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										d="m6 9 6 6 6-6"
+										stroke="currentColor"
+										stroke-width="2.4"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</summary>
+							<div class="a">
+								<p>
+									できません。ポイントは当社が定める交換メニューの商品等との交換にのみ利用できます。交換メニューおよび交換に必要なポイント数は、変更されることがあります（例：東雲火山Tシャツ
+									6,000ポイント・送料込み）。
+								</p>
+							</div>
+						</details>
+						<details>
+							<summary>
+								<span class="q">Q</span>東雲火山Tシャツ以外のポイントの利用方法はありますか？<svg
+									class="chev"
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										d="m6 9 6 6 6-6"
+										stroke="currentColor"
+										stroke-width="2.4"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</summary>
+							<div class="a">
+								<p>
+									現在はありませんが、検討中です。使う方法が案内できるようになったら、サポーターチャンネルに先に共有した上で、こちらのページにも反映します。
+								</p>
+							</div>
+						</details>
+						<details>
+							<summary>
+								<span class="q">Q</span>サポーターチャンネルへの参加に追加料金はかかりますか？<svg
+									class="chev"
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										d="m6 9 6 6 6-6"
+										stroke="currentColor"
+										stroke-width="2.4"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</summary>
+							<div class="a">
+								<p>
+									かかりません。加入期間中、サポーターだけのチャンネル（Slack）に参加できます。退会後は参加資格を失います。
+								</p>
+							</div>
+						</details>
+						<details>
+							<summary>
+								<span class="q">Q</span>裏話やファンコンテンツは必ず届きますか？<svg
+									class="chev"
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										d="m6 9 6 6 6-6"
+										stroke="currentColor"
+										stroke-width="2.4"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</summary>
+							<div class="a">
+								<p>
+									時々、会社の近況、制作の裏話やファンコンテンツを会員向けに共有することがあります。これは保証される特典ではなく、頻度・内容・実施の有無は約束されません。おまけとしてお楽しみください。
+								</p>
+							</div>
+						</details>
+						<details>
+							<summary>
+								<span class="q">Q</span>支払い方法と課金のタイミングを教えてください。<svg
+									class="chev"
+									width="20"
+									height="20"
+									viewBox="0 0 24 24"
+									fill="none"
+									aria-hidden="true"
+								>
+									<path
+										d="m6 9 6 6 6-6"
+										stroke="currentColor"
+										stroke-width="2.4"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+							</summary>
+							<div class="a">
+								<p>
+									クレジットカード等（Stripe決済）で、申し込み時および毎月の更新日に自動課金されます。月額550円（税込）以外に必要な料金はありません（ポイント交換商品の送料は当社負担です）。
+								</p>
+							</div>
+						</details>
+					</div>
+				</div>
+			</section>
+
+			<!-- FINAL CTA -->
+			<section class="final" id="join" style="padding: 0">
+				<div class="bg" aria-hidden="true">
+					<img src="/files/images/supporter/hero.webp" alt="" width="2048" height="1152" loading="lazy" />
+				</div>
+				<div class="wrap inner">
+					<a
+						class="logo-link"
+						href="https://shinonomekazan.com/"
+						aria-label="株式会社東雲火山 トップページへ"
+					>
+						<img
+							src="/files/images/supporter/logo.png"
+							alt="東雲火山 shinonomekazan"
+							width="1372"
+							height="412"
+							loading="lazy"
+						/>
+					</a>
+					<h2>一緒に断片の価値を<br />追求していきましょう。</h2>
+					<p class="price-line">
+						東雲火山サポーター　月額 <strong>550円</strong>（税込）／ いつでも解約できます
+					</p>
+					<p class="consent">
+						お申し込みの前に、<a
+							href="https://shinonomekazan.com/pages/supporter-terms.html"
+							target="_blank"
+							rel="noopener"
+							>利用規約・特定商取引法に基づく表示</a
+						>をご確認ください。「決済ページへ進む」ボタンを押すことで、利用規約・特定商取引法に基づく表示に同意したものとみなします。決済ページ（Stripe）でお名前・メールアドレス・決済手段を登録してください。
+					</p>
+					<form method="post" action="https://supporter-checkout.green-firefly-b167.workers.dev/">
+						<input type="hidden" name="terms_agreed" value="yes" />
+						<p class="terms-error" id="termsError">お申し込みには、利用規約への同意が必要です。</p>
+						<button type="submit" class="btn btn-cta">
+							決済ページへ進む
+							<svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+								<path
+									d="M5 12h14m-6-6 6 6-6 6"
+									stroke="currentColor"
+									stroke-width="2.4"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+					</form>
+				</div>
+			</section>
 		</main>
+
+		<footer class="site">
+			<div class="wrap">
+				<div class="cols">
+					<a class="logo" href="https://shinonomekazan.com/" aria-label="株式会社東雲火山 トップページへ">
+						<img
+							src="/files/images/supporter/logo.png"
+							alt="東雲火山 shinonomekazan"
+							width="1372"
+							height="412"
+							loading="lazy"
+						/>
+					</a>
+					<nav aria-label="フッターメニュー">
+						<a href="https://shinonomekazan.com/">株式会社東雲火山 トップページ</a>
+						<a href="#benefits">サポーター特典</a>
+						<a href="#points">ファンポイント</a>
+						<a href="#faq">よくある質問</a>
+						<a href="https://shinonomekazan.com/pages/supporter-terms.html" target="_blank" rel="noopener"
+							>利用規約・特定商取引法に基づく表示</a
+						>
+					</nav>
+					<div class="company">
+						<strong>株式会社東雲火山</strong><br />
+						〒104-0043 東京都中央区湊3-9-4 相川ビル402<br />
+						contact@shinonomekazan.com
+					</div>
+				</div>
+				<p class="copy">© 株式会社東雲火山（Shinonomekazan Inc.）</p>
+			</div>
+		</footer>
+
+		<div class="sticky-cta">
+			<a class="btn btn-cta" href="#join">月額550円で応援する — お申し込み欄へ</a>
+		</div>
+
 		<script>
 			(function () {
-				if (new URLSearchParams(location.search).get("error") === "terms") {
-					document.getElementById("terms-error").style.display = "block";
+				var header = document.getElementById("siteHeader");
+				function onScroll() {
+					header.classList.toggle("scrolled", window.scrollY > 24);
 				}
+				window.addEventListener("scroll", onScroll, { passive: true });
+				onScroll();
+
+				if (new URLSearchParams(location.search).get("error") === "terms") {
+					var e = document.getElementById("termsError");
+					if (e) {
+						e.style.display = "block";
+						document.getElementById("join").scrollIntoView();
+					}
+				}
+
+				var range = document.getElementById("simRange");
+				var monthsEl = document.getElementById("simMonths");
+				var ptsEl = document.getElementById("simPts");
+				var msgEl = document.getElementById("simMsg");
+				var barEl = document.getElementById("simBar");
+				function fmt(n) {
+					return n.toLocaleString("ja-JP");
+				}
+				function updateSim() {
+					var m = parseInt(range.value, 10);
+					var pts = m * 500;
+					monthsEl.textContent = m + "カ月続けると";
+					ptsEl.textContent = fmt(pts) + " pt";
+					barEl.style.width = Math.min(100, (pts / 6000) * 100) + "%";
+					if (pts >= 6000) {
+						var shirts = Math.floor(pts / 6000);
+						msgEl.textContent =
+							"東雲火山Tシャツ（送料込み）と" + (shirts > 1 ? shirts + "回分" : "") + "交換できます。";
+					} else {
+						msgEl.textContent =
+							"Tシャツ交換ラインまであと" + fmt(6000 - pts) + " pt（あと" + (12 - m) + "カ月）です。";
+					}
+				}
+				if (range) {
+					range.addEventListener("input", updateSim);
+					updateSim();
+				}
+
+				// Sections are always visible (no scroll-triggered hiding).
 			})();
 		</script>
 	</body>
